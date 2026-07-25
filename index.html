@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Interactivo — La Paz / El Alto</title>
+
+<link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.css" type="text/css">
+<link rel="stylesheet" href="css/styles.css">
+
+<script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/3/atlas.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Mapa <span>Interactivo</span> — La Paz &amp; El Alto</h1>
+  <div class="coords-badge">EPSG:4326 · Azure Maps Web SDK</div>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <div class="field">
+      <label for="subKey">Azure Maps Subscription Key</label>
+      <input id="subKey" type="password" placeholder="Pega tu clave aquí">
+      <div class="key-warning">
+        Sacala de tu recurso Azure Maps (Azure for Students) → "Authentication" → Primary Key.
+        No se guarda en ningún servidor, solo vive en esta pestaña.
+      </div>
+    </div>
+
+    <button class="primary" id="loadBtn">Cargar mapa</button>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label for="searchInput">Buscar lugar / dirección</label>
+      <input id="searchInput" type="text" placeholder="Ej. Plaza Murillo, La Paz" autocomplete="off">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label for="styleSelect">Estilo de mapa</label>
+      <select id="styleSelect">
+        <option value="road">Road</option>
+        <option value="grayscale_dark">Grayscale Dark</option>
+        <option value="night">Night</option>
+        <option value="satellite">Satellite</option>
+        <option value="satellite_road_labels">Satellite + Labels</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Ir a ciudad</label>
+      <div class="city-list" id="cityList"></div>
+    </div>
+
+    <div class="divider"></div>
+    <div id="status">Ingresa tu clave y presiona "Cargar mapa" para iniciar.</div>
+  </aside>
+
+  <div id="map"></div>
+</main>
+
+<!-- Módulos JS: orden importa (config -> map -> ui) -->
+<script src="js/config.js"></script>
+<script src="js/map.js"></script>
+<script src="js/search.js"></script>
+<script src="js/ui.js"></script>
+
+</body>
+</html>
